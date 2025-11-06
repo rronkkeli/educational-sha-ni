@@ -1,0 +1,13 @@
+[package]
+name = "educational-serde"
+version = "0.1.0"
+edition = "2021"
+authors = ["rronkkeli <67864350+rronkkeli@users.noreply.github.com>"]
+description = "Thoroughly explained example to serialize fixed size Rust structs and re-constructing them from serialized data."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/rronkkeli/educationals/rust/serde"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]

@@ -32,9 +32,9 @@ int main() {
     // we can save the struct size into a variable.
     size_t data_size = sizeof(struct Person);
 
-    // Declare and initialize a variable person_data that is of type
+    // Declare and initialize a variable write_person that is of type
     // `struct Person`.
-    struct Person person_data = {
+    struct Person write_person = {
         .name = "Charlie Chad",
         .date = "1.3.2022",
         .comment = "I love the colour magenta so much! It makes me feel so confident!",
@@ -57,16 +57,16 @@ int main() {
     fpos_t start;
     fgetpos(file, &start);
 
-    // Get a pointer to variable `person_data`. This could be done in the
-    // `fwrite` like this: `fwrite(&person_data` but to keep readability,
+    // Get a pointer to variable `write_person`. This could be done in the
+    // `fwrite` like this: `fwrite(&write_person` but to keep readability,
     // it is done here.
-    const void *person_ptr = &person_data;
+    const void *person_ptr = &write_person;
 
     // fwrite expects a size of the data and the amount of this data.
     // In this case, there is only one set of Person variables, that has
     // `data_size` size­.
     //
-    // This is equal to `fwrite(&person_data, data_size, 1, file);`
+    // This is equal to `fwrite(&write_person, data_size, 1, file);`
     fwrite(person_ptr, data_size, 1, file);
 
     // Flush the write buffer into the file because the file is not closed in
@@ -79,19 +79,19 @@ int main() {
 
     // Create a second variable as empty `struct Person`. All of its bytes are
     // set to zero to prove that this works and the contents will indeed change.
-    struct Person fetch_person = {0};
+    struct Person read_person = {0};
 
     // In C, it is permitted to directly read bytes to a address the same way
     // it is allowed to directly read raw bytes from a address.
-    fread(&fetch_person, data_size, 1, file);
+    fread(&read_person, data_size, 1, file);
     
     // Close the file.
     fclose(file);
     
     // Print both person variable fields to the terminal to check if the data is
     // correct.
-    printf("Initial person data before write:\n    Name: %s\n    Comment date: %s\n    Comment about colour: %s\n    Favourite colour: %s\n\n", person_data.name, person_data.date, person_data.comment, person_data.favcolour);
-    printf("Initial person data before write:\n    Name: %s\n    Comment date: %s\n    Comment about colour: %s\n    Favourite colour: %s\n\n", fetch_person.name, fetch_person.date, fetch_person.comment, fetch_person.favcolour);
+    printf("Initial person data before write:\n    Name: %s\n    Comment date: %s\n    Comment about colour: %s\n    Favourite colour: %s\n\n", write_person.name, write_person.date, write_person.comment, write_person.favcolour);
+    printf("Initial person data after write:\n    Name: %s\n    Comment date: %s\n    Comment about colour: %s\n    Favourite colour: %s\n\n", read_person.name, read_person.date, read_person.comment, read_person.favcolour);
 
     // Exit returning success value 0
     return 0;
